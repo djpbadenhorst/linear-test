@@ -139,7 +139,7 @@
       Invalid username or password. Please try again.
     </div>
 
-    <form id="signinForm" novalidate>
+    <form id="signinForm">
       <div class="form-group">
         <label for="username">Username</label>
         <input
@@ -171,22 +171,31 @@
   </div>
 
   <script>
+    const errorMessage = document.getElementById('errorMessage');
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.style.display = 'block';
+    }
+
+    function hideError() {
+      errorMessage.style.display = 'none';
+    }
+
     document.getElementById('signinForm').addEventListener('submit', function (e) {
       e.preventDefault();
 
-      var username = document.getElementById('username').value.trim();
-      var password = document.getElementById('password').value;
-      var errorMessage = document.getElementById('errorMessage');
+      const username = document.getElementById('username').value.trim();
+      const passwordField = document.getElementById('password');
+      const password = passwordField.value;
 
       // Basic client-side validation
       if (!username || !password) {
-        errorMessage.style.display = 'block';
-        errorMessage.textContent = 'Please enter both username and password.';
+        showError('Please enter both username and password.');
         return;
       }
 
-      // Hide any previous error
-      errorMessage.style.display = 'none';
+      hideError();
 
       // TODO: Replace with actual authentication API call
       // Example:
@@ -196,12 +205,13 @@
       //   body: JSON.stringify({ username, password })
       // })
       // .then(res => res.json())
-      // .then(data => { if (data.success) window.location.href = '/dashboard'; else showError(); })
-      // .catch(() => showError());
+      // .then(data => { if (data.success) window.location.href = '/dashboard'; else showError('Invalid username or password. Please try again.'); })
+      // .catch(() => showError('An error occurred. Please try again later.'))
+      // .finally(() => { passwordField.value = ''; });
 
-      // Placeholder: show error for demo purposes
-      errorMessage.style.display = 'block';
-      errorMessage.textContent = 'Authentication service not yet connected.';
+      // Placeholder: show message for demo purposes
+      passwordField.value = '';
+      showError('Authentication service not yet connected.');
     });
   </script>
 </body>
